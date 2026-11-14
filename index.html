@@ -558,6 +558,8 @@ function callServer(fn, args) {
   .srow .me { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); padding: 1px 7px; border-radius: 99px; margin-left: 4px; }
   .rhead { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 10px; font-size: 13px; color: var(--ink-2); }
   .rhead b { color: var(--ink); }
+  .rhead { flex-wrap: wrap; gap: 8px; }
+  .rbtns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
   .link { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
   .link span { flex: 1; }
   .foot { text-align: center; font-size: 11px; color: var(--ink-3); padding: 6px 0 16px; }
@@ -1259,7 +1261,7 @@ const CAT = {
 };
 // ক্যাটাগরি — শিটে ইংরেজি নাম, অ্যাপে বাংলা (পুরনো Task/Event/Call সার্ভার নিজেই নতুনটায় বদলে নেয়)
 // সংস্করণ এক জায়গায় — ফোনের নিচে আর কম্পিউটারের সাইডবারে একই নম্বর (আগে সাইডবারে v9.7 আটকে ছিল)
-const APP_VER = 'v9.23';
+const APP_VER = 'v9.24';
 const CAT_BN = {
   'Routine': 'রুটিন চেক', 'Content': 'কন্টেন্ট', 'Shooting': 'শ্যুটিং', 'Partner': 'পার্টনার ও চুক্তি',
   'Meeting': 'মিটিং ও কল', 'Payment': 'পেমেন্ট', 'Boss Seating': 'বসের সাথে', 'Personal': 'ব্যক্তিগত', 'Other': 'অন্যান্য'
@@ -2605,9 +2607,10 @@ function fillRoutine() {
   if (!S.templates) { v.innerHTML = skel(4); loadTemplates(); return; }
   const on = S.templates.filter(function (t) { return t.active; }).length;
   let h = '<div class="rhead"><div><b>' + S.templates.length + '</b> রুটিন · ' + on + ' চালু</div>' +
-    '<button class="btn ghost sm" data-act="tool" data-tool="recurring">' + ic('zap', 15) + ' এখনই তৈরি করো</button></div>';
+    '<div class="rbtns"><button class="btn ghost sm" data-act="tool" data-tool="recurring">' + ic('zap', 15) + ' এখনই তৈরি করো</button>' +
+    '<button class="btn primary sm" data-act="tpl-new">' + ic('plus', 15) + ' নতুন রুটিন</button></div></div>';
   if (!S.templates.length) {
-    h += emptyBox('🔁', 'কোনো রুটিন নেই', 'নিচের + দিয়ে প্রতিদিন, সাপ্তাহিক বা মাসিক কাজ যোগ করুন — প্রতি রাতে নিজে থেকেই তৈরি হবে');
+    h += emptyBox('🔁', 'কোনো রুটিন নেই', 'উপরের "নতুন রুটিন" দিয়ে প্রতিদিন, সাপ্তাহিক বা মাসিক কাজ যোগ করুন — প্রতি রাতে নিজে থেকেই তৈরি হবে');
   } else {
     h += S.templates.map(function (t) {
       const time = t.start ? (t.end ? t.start + '–' + t.end : t.start) : '';
@@ -3633,6 +3636,7 @@ document.addEventListener('click', function (e) {
     case 'tab':        setTab(v); break;
     case 'mode':       setMode(v); break;
     case 'side-mode':  setTab('tasks'); setMode(v); break;
+    case 'tpl-new':    openTplEditor(null); break;
     case 'side-new':
       if (S.tab === 'routine') openTplEditor(null);
       else { setTab('tasks'); openEditor(null); }
