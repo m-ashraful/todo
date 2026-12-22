@@ -1261,7 +1261,7 @@ const CAT = {
 };
 // ক্যাটাগরি — শিটে ইংরেজি নাম, অ্যাপে বাংলা (পুরনো Task/Event/Call সার্ভার নিজেই নতুনটায় বদলে নেয়)
 // সংস্করণ এক জায়গায় — ফোনের নিচে আর কম্পিউটারের সাইডবারে একই নম্বর (আগে সাইডবারে v9.7 আটকে ছিল)
-const APP_VER = 'v9.24';
+const APP_VER = 'v9.25';
 const CAT_BN = {
   'Routine': 'রুটিন চেক', 'Content': 'কন্টেন্ট', 'Shooting': 'শ্যুটিং', 'Partner': 'পার্টনার ও চুক্তি',
   'Meeting': 'মিটিং ও কল', 'Payment': 'পেমেন্ট', 'Boss Seating': 'বসের সাথে', 'Personal': 'ব্যক্তিগত', 'Other': 'অন্যান্য'
@@ -2808,6 +2808,7 @@ function fillInsights() {
       // বসের টেবিলের প্রতিবেদন সবার উপরে, পুরো চওড়ায় — রোজ দিনশেষে এটাই ছাপা হয়
       '<div class="rp-btns">' + repBtn('boss').replace('class="tool"', 'class="tool wide"') +
         Object.keys(REPORTS).filter(function (k) { return k !== 'boss'; }).map(repBtn).join('') + '</div>' +
+      '<div class="hint">"ব্যক্তিগত" ক্যাটাগরির কাজ অফিসের কোনো রিপোর্টে আসে না, শুধু আপনার নিজের তালিকায় থাকে।</div>' +
       '<div class="rp-sub">ইমেইল / TELEGRAM-এ পাঠানো</div>' +
       '<div class="tools">' + toolBtn('eod') + toolBtn('weekly') + toolBtn('sheetReport') + '</div></div>';
 }
@@ -3043,7 +3044,7 @@ function securityPanel() {
 
   return head +
     '<div class="sec-h">যাদের ইমেইলে লগইন কোড যায়</div>' +
-    urow(X.owner, true) + X.users.map(function (u) { return urow(u, false); }).join('') +
+    urow(X.owner, true) + (X.aliases || []).map(function (u) { return urow(u, true); }).join('') + X.users.map(function (u) { return urow(u, false); }).join('') +
     '<div class="addrow two"><input id="secEmail" class="inp" type="email" inputmode="email" autocomplete="off" placeholder="নতুন ইমেইল যোগ করুন">' +
     '<button class="btn primary" data-act="sec-user-add" aria-label="যোগ করুন">' + ic('plus') + '</button></div>' +
     '<div class="hint">তালিকার বাইরের কোনো ইমেইলে কোড যায় না — লিংক পেলেও কেউ ঢুকতে পারবে না। ' +
